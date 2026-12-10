@@ -11,4 +11,12 @@
     <access origin="https://fonts.gstatic.com" />
     <allow-intent href="https://*/*" />
     <allow-intent href="tel:*" />
+    <platform name="android">
+        <icon src="res/icon/android/ic_launcher_ldpi.png" density="ldpi" foreground="res/icon/android/ic_launcher_foreground_ldpi.png" background="res/icon/android/ic_launcher_background_ldpi.png" />
+        <icon src="res/icon/android/ic_launcher_mdpi.png" density="mdpi" foreground="res/icon/android/ic_launcher_foreground_mdpi.png" background="res/icon/android/ic_launcher_background_mdpi.png" />
+        <icon src="res/icon/android/ic_launcher_hdpi.png" density="hdpi" foreground="res/icon/android/ic_launcher_foreground_hdpi.png" background="res/icon/android/ic_launcher_background_hdpi.png" />
+        <icon src="res/icon/android/ic_launcher_xhdpi.png" density="xhdpi" foreground="res/icon/android/ic_launcher_foreground_xhdpi.png" background="res/icon/android/ic_launcher_background_xhdpi.png" />
+        <icon src="res/icon/android/ic_launcher_xxhdpi.png" density="xxhdpi" foreground="res/icon/android/ic_launcher_foreground_xxhdpi.png" background="res/icon/android/ic_launcher_background_xxhdpi.png" />
+        <icon src="res/icon/android/ic_launcher_xxxhdpi.png" density="xxxhdpi" foreground="res/icon/android/ic_launcher_foreground_xxxhdpi.png" background="res/icon/android/ic_launcher_background_xxxhdpi.png" />
+    </platform>
 </widget>

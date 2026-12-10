@@ -20,6 +20,10 @@ npm.cmd run android:build
 The debug APK is written to `platforms/android/app/build/outputs/apk/debug/app-debug.apk`.
 This project currently uses `cordova-android` 15.1.x, Gradle 8.14.2, and Android SDK 36.
 
+## Android launcher icon
+
+The Android launcher icon is derived from `www/img/logo.png`. Density-specific legacy icons and adaptive foreground/background layers are stored under `res/icon/android/`; `citizen-report-square.png` is the 512x512 preview. The adaptive background uses the app's `#0B0D0F` brand color, and the foreground is padded for Android's launcher masks. The Android `<icon>` mappings in `config.xml` copy these assets into the generated `mipmap-*` resource folders during `cordova prepare android`.
+
 ## Backend
 
 Authentication, incidents, and image storage use the configured Supabase project. A working Supabase deployment and its required database/storage policies are needed for live sign-in and reporting.
@@ -74,71 +78,60 @@ git push -u origin main
 
 The Supabase key in `www/js/supabaseClient.js` is the browser-publishable key, not a service-role secret. Never add a service-role key, `.env`, keystore, or signing properties file to Git. If `origin` is already configured, inspect it with `git remote -v` and update it with `git remote set-url origin <YOUR_GITHUB_URL>` rather than adding a second remote.
 
-## Signed Android release APK (PowerShell, JDK 17)
+## Android release APK and signing (Windows CMD, JDK 17)
 
-The commands below generate a release key under your Windows profile, not in this repository. Back it up securely; losing it prevents signing future updates with the same app identity. Never commit or send the keystore or its passwords.
+The release key belongs to you and must remain outside the repository. Back it up securely; losing it prevents signing future updates with the same app identity. `.gitignore` excludes `*.keystore`, `*.jks`, and `build.json`. Never commit or send the keystore or its passwords.
 
-Verify Java and Android SDK paths first:
+Open Command Prompt. These environment paths match the current Windows setup:
 
-```powershell
+```bat
+set "JAVA_HOME=C:\Users\shawn\AppData\Local\Programs\Eclipse Adoptium\jdk-17.0.21.10002-hotspot"
+set "ANDROID_HOME=C:\Users\shawn\OneDrive\Desktop\AndroidSdk"
+set "PATH=%JAVA_HOME%\bin;%ANDROID_HOME%\platform-tools;%ANDROID_HOME%\build-tools\36.0.0;%PATH%"
 java -version
-keytool -version
-$env:ANDROID_HOME
 ```
 
-Generate and inspect the release keystore. `keytool` prompts for passwords and certificate details; do not put passwords directly in the command:
+Generate the keystore once in `%USERPROFILE%\Desktop\Keys`, outside the Git repository. `keytool` prompts for passwords and certificate details; do not put passwords directly in the command:
 
-```powershell
-$keytool = (Get-Command keytool -ErrorAction Stop).Source
-& $keytool -genkeypair -v -keystore "$env:USERPROFILE\citizen-report-release.keystore" -alias citizen-report -keyalg RSA -keysize 2048 -validity 10000
-& $keytool -list -v -keystore "$env:USERPROFILE\citizen-report-release.keystore" -alias citizen-report
+```bat
+if not exist "%USERPROFILE%\Desktop\Keys" mkdir "%USERPROFILE%\Desktop\Keys"
+"%JAVA_HOME%\bin\keytool.exe" -genkeypair -v -keystore "%USERPROFILE%\Desktop\Keys\citizen-report-release.keystore" -alias citizen-report -keyalg RSA -keysize 2048 -validity 10000
+"%JAVA_HOME%\bin\keytool.exe" -list -v -keystore "%USERPROFILE%\Desktop\Keys\citizen-report-release.keystore" -alias citizen-report
 ```
 
-Prepare the Android project first, then limit Gradle memory and workers on a 4 GB machine. Run Gradle directly after changing its generated properties; a later Cordova build/prepare can regenerate those properties:
+Close heavy apps first on a 4 GB machine. From the repository root, prepare the Android project and build an APK (Cordova Android otherwise defaults to an AAB on this setup). The Gradle worker limit reduces concurrent work:
 
-```powershell
-.\node_modules\.bin\cordova.cmd prepare android
-$gradleProps = 'platforms\android\gradle.properties'
-$lines = @(Get-Content $gradleProps | Where-Object { $_ -notmatch '^org\.gradle\.jvmargs=|^org\.gradle\.workers\.max=|^org\.gradle\.parallel=|^org\.gradle\.daemon=' })
-$lines += 'org.gradle.jvmargs=-Xmx1536m -XX:MaxMetaspaceSize=512m -Dfile.encoding=UTF-8'
-$lines += 'org.gradle.workers.max=1'
-$lines += 'org.gradle.parallel=false'
-$lines += 'org.gradle.daemon=false'
-Set-Content -Path $gradleProps -Value $lines
-Push-Location .\platforms\android
-try {
-    .\gradlew.bat assembleRelease --no-daemon --max-workers=1
-    if ($LASTEXITCODE -ne 0) { throw 'Gradle release build failed.' }
-} finally {
-    Pop-Location
-}
+```bat
+cd /d "C:\Users\shawn\OneDrive\Desktop\Citizen  App\citizen-report"
+call .\node_modules\.bin\cordova.cmd prepare android
+if errorlevel 1 exit /b %errorlevel%
+call .\node_modules\.bin\cordova.cmd build android --release -- --packageType=apk --gradleArg="--max-workers=1 --no-daemon"
+if errorlevel 1 exit /b %errorlevel%
 ```
 
-Align and sign the APK without putting passwords on the command line:
+Align, sign, and verify with Android SDK Build Tools 36.0.0. `apksigner` prompts for passwords when they are omitted from its command line:
 
-```powershell
-$buildTools = Get-ChildItem "$env:ANDROID_HOME\build-tools" -Directory | Sort-Object Name -Descending | Select-Object -First 1
-$zipalign = Join-Path $buildTools.FullName 'zipalign.exe'
-$apksigner = Join-Path $buildTools.FullName 'apksigner.bat'
-$unsigned = (Resolve-Path 'platforms\android\app\build\outputs\apk\release\app-release-unsigned.apk').Path
-$aligned = Join-Path $env:TEMP 'citizen-report-release-aligned.apk'
-$signed = Join-Path $PWD 'CitizenReport-release.apk'
-& $zipalign -f -p 4 $unsigned $aligned
-if ($LASTEXITCODE -ne 0) { throw 'zipalign failed.' }
-& $apksigner sign --ks "$env:USERPROFILE\citizen-report-release.keystore" --ks-key-alias citizen-report --out $signed $aligned
-if ($LASTEXITCODE -ne 0) { throw 'apksigner failed.' }
-& $apksigner verify --verbose --print-certs $signed
-if ($LASTEXITCODE -ne 0) { throw 'APK signature verification failed.' }
-& $zipalign -c -v 4 $signed
-if ($LASTEXITCODE -ne 0) { throw 'APK alignment verification failed.' }
+```bat
+set "RELEASE_DIR=platforms\android\app\build\outputs\apk\release"
+set "UNSIGNED=%RELEASE_DIR%\app-release-unsigned.apk"
+set "ALIGNED=%RELEASE_DIR%\citizen-report-v1.0.0-release-aligned.apk"
+set "SIGNED=%CD%\citizen-report-v1.0.0-release.apk"
+"%ANDROID_HOME%\build-tools\36.0.0\zipalign.exe" -f -p 4 "%UNSIGNED%" "%ALIGNED%"
+if errorlevel 1 exit /b %errorlevel%
+call "%ANDROID_HOME%\build-tools\36.0.0\apksigner.bat" sign --ks "%USERPROFILE%\Desktop\Keys\citizen-report-release.keystore" --ks-key-alias citizen-report --out "%SIGNED%" "%ALIGNED%"
+if errorlevel 1 exit /b %errorlevel%
+call "%ANDROID_HOME%\build-tools\36.0.0\apksigner.bat" verify --verbose --print-certs "%SIGNED%"
+if errorlevel 1 exit /b %errorlevel%
+"%ANDROID_HOME%\build-tools\36.0.0\zipalign.exe" -c -v 4 "%SIGNED%"
+if errorlevel 1 exit /b %errorlevel%
 ```
 
 Connect a physical device with USB debugging enabled and verify the signed build:
 
-```powershell
+```bat
 adb devices
-adb install -r .\CitizenReport-release.apk
+adb install -r "%SIGNED%"
 adb shell monkey -p com.shawn.citizenreport 1
 ```
 
-Test real Supabase sign-in, incident submission with and without a photo, GPS permission/location capture, feed refresh, My Reports, logout, and the Cordova emergency-call links. The signed release APK above is for direct installation; creating a Play Store AAB requires a Gradle bundle build configured with the same signing key.
+On the device, confirm the launcher logo is not clipped and the APK installs without corruption warnings. Then test real Supabase sign-in, incident submission with and without a photo, GPS permission/location capture, feed refresh, My Reports, logout, and the Cordova emergency-call links.
