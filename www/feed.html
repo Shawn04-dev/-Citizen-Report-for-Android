@@ -1,0 +1,342 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<meta content="web_standard" name="shell-type">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' data: https://ssl.gstatic.com; script-src 'self' 'unsafe-eval' https://ssl.gstatic.com https://cdn.tailwindcss.com https://cdn.jsdelivr.net; connect-src 'self' https://hvajxyhwwdaclhydaccr.supabase.co wss://hvajxyhwwdaclhydaccr.supabase.co; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; media-src *; img-src 'self' data: blob: content: https://hvajxyhwwdaclhydaccr.supabase.co;">
+<title>Citizen Report</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Open+Sans:wght@500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style>
+    @layer base {
+      html, body {
+        margin: 0;
+        padding: 0;
+        background-color: #E6E9EC;
+      }
+      body {
+        overscroll-behavior: none;
+        color: #0B0D0F;
+        font-family: 'Inter', sans-serif;
+      }
+    }
+    ::-webkit-scrollbar {
+      display: none;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, ::before, ::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+    .custom-glass-nav {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      border-radius: 999px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    }
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body class="bg-[#E6E9EC] text-[#0B0D0F] antialiased min-h-[1024px] flex flex-col justify-between selection:bg-[#2BC48A]/20 selection:text-[#0B0D0F]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<!-- Top Sticky Navigation & Underline Tabs Header -->
+<header class="sticky top-0 z-40 bg-[#E6E9EC]/95 backdrop-blur-md border-b border-[#D5DBE1]/70">
+<div class="max-w-[500px] mx-auto px-4 pt-3 pb-0 flex flex-col gap-2.5">
+<!-- Top Brand Row -->
+<div class="flex items-center justify-between h-11">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-lg bg-[#0B0D0F] text-white flex items-center justify-center shadow-xs">
+<svg class="w-5 h-5" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<path d="M16 3.5L6 7.5V14.5C6 21 10.3 26.8 16 28.5C21.7 26.8 26 21 26 14.5V7.5L16 3.5Z" stroke="#2BC48A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+<circle cx="16" cy="14" r="3.2" fill="#2BC48A"></circle>
+<path d="M16 17.2V20.2" stroke="#2BC48A" stroke-width="2" stroke-linecap="round"></path>
+</svg>
+</div>
+<span class="font-[&#39;Plus_Jakarta_Sans&#39;] font-bold text-[18px] tracking-[-0.02em] text-[#0B0D0F] leading-none">
+            Citizen Report
+          </span>
+</div>
+<div class="flex items-center gap-1 relative">
+  <button aria-label="View user profile" title="User Profile" class="inline-flex items-center justify-center min-h-[44px] min-w-[44px] w-9 h-9 rounded-lg text-[#525A65] hover:text-[#0B0D0F] hover:bg-black/5 active:bg-black/10 transition-colors cursor-pointer" id="headerProfileBtn" type="button" aria-expanded="false">
+    <span class="material-symbols-outlined text-[20px]">account_circle</span>
+  </button><div id="profileDropdown" class="hidden absolute right-0 top-full mt-2 w-72 sm:w-80 bg-white rounded-[14px] border border-[#D5DBE1] shadow-[0_10px_25px_-5px_rgba(0,0,0,0.1),0_8px_10px_-6px_rgba(0,0,0,0.06)] z-50 overflow-hidden text-[#0B0D0F] font-[&#39;Inter&#39;] transition-all"><div class="p-3.5 bg-[#F7F8FA] border-b border-[#D5DBE1]"><div class="flex items-center gap-3"><div id="profileInitials" class="w-10 h-10 rounded-full bg-[#0B0D0F] text-[#2BC48A] flex items-center justify-center font-bold text-[14px] font-[&#39;Plus_Jakarta_Sans&#39;] shadow-xs flex-shrink-0">CR</div><div class="flex-1 min-w-0"><div class="flex items-center gap-1.5"><h4 id="profileName" class="font-[&#39;Plus_Jakarta_Sans&#39;] font-bold text-[14px] text-[#0B0D0F] leading-tight truncate">Citizen Report</h4><span class="material-symbols-outlined text-[15px] text-[#2BC48A]" title="Verified Reporter">verified</span></div><p id="profileEmail" class="text-[12px] text-[#525A65] truncate font-normal"></p></div></div></div><div class="py-1.5"><button id="openPrivacyLocationBtn" type="button" class="w-full flex items-center gap-2.5 px-3.5 py-2 text-[13px] text-[#0B0D0F] hover:bg-[#F7F8FA] hover:text-[#006c49] transition-colors text-left cursor-pointer"><span class="material-symbols-outlined text-[18px] text-[#525A65]">security</span><span>Privacy &amp; Location Sharing</span></button></div><div class="border-t border-[#D5DBE1] p-1.5 bg-[#F7F8FA]/60"><button id="dropdownLogoutBtn" type="button" class="w-full flex items-center gap-2.5 px-3 py-1.5 text-[12px] font-medium text-[#DC2626] hover:bg-[#FEF2F2] rounded-lg transition-colors text-left cursor-pointer"><span class="material-symbols-outlined text-[16px]">logout</span><span>Sign Out / Switch Account</span></button></div></div>
+
+</div>
+</div>
+<!-- Underline Tabs Filter Navigation -->
+<nav aria-label="Incident category filters" class="flex items-center gap-5 overflow-x-auto no-scrollbar -mb-[1px]" id="categoryTabsNav" role="tablist">
+<button aria-selected="true" class="category-tab active pb-2 relative flex items-center gap-1 text-[13px] transition-colors whitespace-nowrap cursor-pointer text-[#0B0D0F] font-semibold" data-category="all" role="tab">
+<span>All</span>
+<span class="category-count text-[11px] px-1.5 py-0.2 rounded-full bg-[#0B0D0F]/8 font-[&#39;Open_Sans&#39;] font-semibold tabular-nums text-[#0B0D0F]">0</span>
+<span class="tab-indicator absolute bottom-0 left-0 right-0 h-[2px] bg-[#0B0D0F] rounded-full"></span>
+</button>
+<button aria-selected="false" class="category-tab pb-2 relative flex items-center gap-1 text-[13px] hover:text-[#0B0D0F] transition-colors whitespace-nowrap cursor-pointer text-[#525A65] font-medium" data-category="accident" role="tab">
+<span class="w-1.5 h-1.5 rounded-full bg-[#DC2626]"></span>
+<span>Accident</span>
+<span class="category-count text-[11px] font-[&#39;Open_Sans&#39;] tabular-nums text-[#525A65]">0</span>
+<span class="tab-indicator absolute bottom-0 left-0 right-0 h-[2px] bg-[#0B0D0F] rounded-full hidden"></span>
+</button>
+<button aria-selected="false" class="category-tab pb-2 relative flex items-center gap-1 text-[13px] hover:text-[#0B0D0F] transition-colors whitespace-nowrap cursor-pointer text-[#525A65] font-medium" data-category="fighting" role="tab">
+<span class="w-1.5 h-1.5 rounded-full bg-[#D97706]"></span>
+<span>Fighting</span>
+<span class="category-count text-[11px] font-[&#39;Open_Sans&#39;] tabular-nums text-[#525A65]">0</span>
+<span class="tab-indicator absolute bottom-0 left-0 right-0 h-[2px] bg-[#0B0D0F] rounded-full hidden"></span>
+</button>
+<button aria-selected="false" class="category-tab pb-2 relative flex items-center gap-1 text-[13px] hover:text-[#0B0D0F] transition-colors whitespace-nowrap cursor-pointer text-[#525A65] font-medium" data-category="rioting" role="tab">
+<span class="w-1.5 h-1.5 rounded-full bg-[#7C3AED]"></span>
+<span>Rioting</span>
+<span class="category-count text-[11px] font-[&#39;Open_Sans&#39;] tabular-nums text-[#525A65]">0</span>
+<span class="tab-indicator absolute bottom-0 left-0 right-0 h-[2px] bg-[#0B0D0F] rounded-full hidden"></span>
+</button>
+<button aria-selected="false" class="category-tab pb-2 relative flex items-center gap-1 text-[13px] hover:text-[#0B0D0F] transition-colors whitespace-nowrap cursor-pointer text-[#525A65] font-medium" data-category="other" role="tab">
+<span class="w-1.5 h-1.5 rounded-full bg-[#2BC48A]"></span>
+<span>Other</span>
+<span class="category-count text-[11px] font-[&#39;Open_Sans&#39;] tabular-nums text-[#525A65]">0</span>
+<span class="tab-indicator absolute bottom-0 left-0 right-0 h-[2px] bg-[#0B0D0F] rounded-full hidden"></span>
+</button>
+</nav>
+</div>
+</header>
+<!-- Focused Column Container (around 460px to 540px) -->
+<main class="w-full max-w-[500px] mx-auto px-4 pt-3 pb-28 flex flex-col gap-[10px]">
+<!-- Live Update Strip -->
+<div class="bg-white border border-[#CFD5DC] rounded-[10px] p-[10px] shadow-[0_1px_3px_rgba(0,0,0,0.03)] flex items-center justify-between gap-2.5 transition-all" id="liveStrip">
+<div class="flex items-center gap-2 min-w-0">
+<!-- Pulsing 6px dot -->
+<span class="relative flex h-[6px] w-[6px] flex-shrink-0">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#2BC48A] opacity-80"></span>
+<span class="relative inline-flex rounded-full h-[6px] w-[6px] bg-[#2BC48A]"></span>
+</span>
+<p class="text-[13px] text-[#525A65] font-normal truncate leading-tight">
+          <span id="feedStatusText">Loading incidents...</span>
+        </p>
+</div>
+<button class="flex-shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[12px] font-semibold text-[#0B0D0F] bg-[#E6E9EC] hover:bg-[#D5DBE1] active:bg-[#2BC48A] active:text-white transition-colors cursor-pointer" id="loadNewBtn" type="button">
+<span class="material-symbols-outlined text-[14px]" id="loadNewIcon">refresh</span>
+<span>Load new</span>
+</button>
+</div>
+<!-- Feed Meta / Location Subtitle -->
+<div class="flex items-center justify-end px-1 text-[12px] text-[#525A65] font-[&#39;Open_Sans&#39;] tabular-nums">
+<span class="font-semibold text-[#0B0D0F]" id="activeCountDisplay">0 Incidents</span>
+</div>
+<!-- Incident Cards Stream -->
+<div class="flex flex-col gap-[10px]" id="incidentStream" aria-live="polite"></div>
+<div class="hidden flex-col items-center justify-center p-8 bg-white border border-[#D5DBE1] rounded-[12px] text-center my-4" id="emptyFeedState">
+<div class="w-12 h-12 rounded-full bg-[#E6E9EC] flex items-center justify-center text-[#525A65] mb-2.5">
+<span class="material-symbols-outlined text-[24px]">campaign</span>
+</div>
+<h4 class="font-[&#39;Plus_Jakarta_Sans&#39;] font-semibold text-[15px] text-[#0B0D0F] mb-1">No events to report</h4>
+</div>
+<div class="hidden p-4 bg-white border border-[#FECACA] rounded-[12px] text-center text-[13px] text-[#B91C1C]" id="feedErrorState" role="alert"></div>
+<!-- Empty State Container (Hidden by default) -->
+<div class="hidden flex-col items-center justify-center p-8 bg-white border border-[#D5DBE1] rounded-[12px] text-center my-4" id="emptyFilterState">
+<div class="w-12 h-12 rounded-full bg-[#E6E9EC] flex items-center justify-center text-[#525A65] mb-2.5">
+<span class="material-symbols-outlined text-[24px]">filter_alt_off</span>
+</div>
+<h4 class="font-[&#39;Plus_Jakarta_Sans&#39;] font-semibold text-[15px] text-[#0B0D0F] mb-1">No incidents in this category</h4>
+<p class="text-[13px] text-[#525A65] mb-4 max-w-xs font-[&#39;Inter&#39;]">
+        There are currently no verified civic reports filed under this category in your perimeter.
+      </p>
+<button class="px-4 py-2 rounded-lg bg-[#0B0D0F] text-white hover:bg-black/85 text-[13px] font-semibold transition-colors cursor-pointer" id="resetTabsBtn" type="button">
+        Show all incidents
+      </button>
+</div>
+<!-- Rapid Dispatch Emergency Strip -->
+<div class="mt-2 p-3 rounded-[12px] bg-white/70 border border-[#D5DBE1] flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[#2BC48A] text-[20px]">phone_in_talk</span>
+<div>
+<p class="font-[&#39;Plus_Jakarta_Sans&#39;] font-semibold text-[13px] text-[#0B0D0F] leading-none">Emergency Desk</p>
+<p class="text-[11px] text-[#525A65] font-[&#39;Open_Sans&#39;]">24/7 Rapid Incident Dispatch</p>
+</div>
+</div>
+<a class="px-3 py-1 rounded-md bg-[#0B0D0F] text-white text-[12px] font-semibold hover:bg-[#2BC48A] transition-colors flex items-center gap-1" href="tel:112">
+<span>Call 112</span>
+</a>
+</div>
+<a class="block text-center text-[12px] font-semibold text-[#006c49] underline underline-offset-2" href="emergency.html">View emergency numbers</a>
+</main>
+<!-- Floating Frosted Glass Bottom Navigation -->
+<nav aria-label="Bottom Navigation" class="fixed bottom-4 left-0 right-0 z-50 flex justify-center px-4 pointer-events-none">
+<div class="custom-glass-nav pointer-events-auto flex items-center gap-2 py-[6px] px-[14px]">
+<!-- Feed Tab (Active) -->
+<a aria-current="page" class="flex items-center gap-1.5 py-1.5 px-3 rounded-full text-[#0B0D0F] font-semibold text-[13px] transition-colors" data-path="feed" href="#">
+<span class="material-symbols-outlined text-[19px]">dynamic_feed</span>
+<span>Feed</span>
+</a>
+<!-- + Report Trigger Pill -->
+<a class="flex items-center gap-1.5 py-2 px-4 rounded-full bg-[#2BC48A] hover:bg-[#178A5E] active:bg-[#178A5E] text-[#0B0D0F] font-bold text-[13px] shadow-[0_2px_8px_rgba(43,196,138,0.35)] transition-all transform active:scale-95" data-path="submit-report" href="#" id="quickReportBtn"><span class="text-[18px] leading-none">+</span></a>
+<!-- Mine / My Incidents -->
+<a class="flex items-center gap-1.5 py-1.5 px-3 rounded-full text-[#525A65] hover:text-[#0B0D0F] font-medium text-[13px] transition-colors" data-path="my-incidents" href="myreports.html">
+<span class="material-symbols-outlined text-[19px]">assignment_late</span>
+<span>Mine</span>
+</a>
+</div>
+</nav>
+<!-- Incident Detail Modal (Frosted & Crisp Minimal) -->
+<div class="fixed inset-0 z-50 items-end sm:items-center justify-center bg-[#0B0D0F]/50 backdrop-blur-sm p-0 sm:p-4 transition-opacity duration-200 hidden" id="incidentModal">
+<div class="w-full max-w-[500px] bg-white rounded-t-2xl sm:rounded-2xl max-h-[921px] flex flex-col overflow-hidden shadow-2xl border border-[#CFD5DC]" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+<!-- Header -->
+<div class="px-4 py-3 bg-[#F7F8FA] border-b border-[#D5DBE1] flex items-center justify-between flex-shrink-0">
+<div class="flex items-center gap-2">
+<span class="text-[11px] font-bold tracking-wider uppercase px-2 py-0.5 rounded text-white" id="modalCategoryBadge"></span>
+<span class="text-[12px] font-[&#39;Open_Sans&#39;] tabular-nums text-[#525A65]" id="modalTimestamp"></span>
+</div>
+<button aria-label="Close dialog" class="w-8 h-8 rounded-full bg-white border border-[#D5DBE1] flex items-center justify-center text-[#525A65] hover:text-[#0B0D0F] hover:bg-[#E6E9EC] transition-colors" id="closeModalBtn" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<!-- Scrollable Content -->
+<div class="p-4 overflow-y-auto flex flex-col gap-3.5">
+<!-- Optional Image Container -->
+<div class="w-full aspect-video rounded-xl overflow-hidden bg-[#E6E9EC] relative" id="modalMediaContainer">
+<img alt="Incident imagery" class="w-full h-full object-cover" id="modalMediaImg">
+</div>
+<div>
+<h2 class="font-[&#39;Plus_Jakarta_Sans&#39;] font-bold text-[18px] text-[#0B0D0F] leading-snug tracking-[-0.02em] mb-1.5" id="modalTitle"></h2>
+<p class="text-[14px] text-[#525A65] leading-[1.5] font-[&#39;Inter&#39;]" id="modalDescription"></p>
+</div>
+<!-- Coordinates Box + Copy Action -->
+<div class="p-2.5 rounded-[10px] bg-[#F7F8FA] border border-[#D5DBE1] flex items-center justify-between gap-2">
+<div class="flex items-center gap-2 min-w-0">
+<span class="material-symbols-outlined text-[18px] text-[#DC2626] flex-shrink-0">location_on</span>
+<div class="truncate">
+<span class="text-[11px] text-[#525A65] block leading-none font-[&#39;Open_Sans&#39;]">GPS Coordinates</span>
+<span class="text-[13px] font-semibold text-[#0B0D0F] font-[&#39;Open_Sans&#39;] tabular-nums" id="modalCoordinates"></span>
+</div>
+</div>
+<button class="px-2.5 py-1 rounded bg-white border border-[#D5DBE1] text-[12px] font-medium text-[#0B0D0F] hover:bg-[#E6E9EC] transition-colors flex items-center gap-1" id="copyGpsBtn" type="button">
+<span class="material-symbols-outlined text-[14px]">content_copy</span>
+<span>Copy</span>
+</button>
+<a class="hidden px-2.5 py-1 rounded bg-white border border-[#D5DBE1] text-[12px] font-medium text-[#0B0D0F] hover:bg-[#E6E9EC] transition-colors flex items-center gap-1" id="openIncidentMapBtn" href="#" target="_blank" rel="noopener">
+<span class="material-symbols-outlined text-[14px]">map</span>
+<span>Map</span>
+</a>
+</div>
+<!-- Verification & Reporter Info -->
+<div class="p-2.5 rounded-[10px] bg-[#F7F8FA] border border-[#D5DBE1]">
+<div>
+<span class="text-[11px] text-[#525A65] font-[&#39;Open_Sans&#39;]">Reporter</span>
+<p class="text-[13px] font-semibold text-[#0B0D0F] truncate" id="modalReporterName"></p>
+</div>
+</div>
+<!-- Static Timeline Preview -->
+<div class="pt-1">
+<span class="text-[11px] font-semibold tracking-wider text-[#525A65] uppercase block mb-2 font-[&#39;Open_Sans&#39;]">Incident Timeline</span>
+<div class="space-y-2 text-[12px] font-[&#39;Inter&#39;] border-l-2 border-[#D5DBE1] pl-3 ml-1">
+<div>
+<p class="font-medium text-[#0B0D0F]">No timeline details available</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Actions -->
+<div class="p-3 bg-[#F7F8FA] border-t border-[#D5DBE1] flex items-center gap-2 flex-shrink-0">
+<button aria-label="Share incident" class="w-full py-2.5 rounded-lg bg-[#2BC48A] hover:bg-[#178A5E] text-[#0B0D0F] font-semibold text-[13px] flex items-center justify-center gap-1.5 transition-colors" id="modalShareBtn" type="button">
+<span class="material-symbols-outlined text-[18px]">share</span>
+<span>Share report</span>
+</button>
+</div>
+</div>
+</div>
+<dialog class="p-0 bg-transparent backdrop:bg-[#0B0D0F]/50 w-[calc(100%-2rem)] max-w-[500px] m-auto rounded-2xl shadow-2xl" id="privacyLocationDialog" aria-labelledby="privacyLocationTitle">
+<div class="bg-white rounded-2xl overflow-hidden">
+<div class="px-4 py-3 bg-[#F7F8FA] border-b border-[#D5DBE1] flex items-center justify-between">
+<h2 class="font-['Plus_Jakarta_Sans'] font-bold text-[16px]" id="privacyLocationTitle">Privacy &amp; Location</h2>
+<button class="w-8 h-8 rounded-full border border-[#D5DBE1] bg-white text-[#525A65]" id="closePrivacyLocationBtn" type="button" aria-label="Close privacy and location">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<div class="p-4 flex flex-col gap-3">
+<p class="text-[13px] leading-relaxed text-[#525A65]">Citizen Report does not track your location in the background. Your device location is requested only when you ask to get your current location. Coordinates are attached to a report only when you submit that report.</p>
+<p class="text-[12px] text-[#525A65]" id="privacyLocationStatus" role="status" aria-live="polite">Current location has not been checked.</p>
+<p class="hidden text-[12px] text-[#0B0D0F] font-medium tabular-nums" id="privacyLocationCoordinates"></p>
+<a class="hidden text-center px-3 py-2 rounded-lg border border-[#D5DBE1] text-[13px] font-semibold text-[#0B0D0F]" id="openCurrentLocationMapBtn" href="#" target="_blank" rel="noopener">Open current location in Maps</a>
+<button class="w-full min-h-[44px] rounded-lg bg-[#2BC48A] text-[#0B0D0F] font-semibold text-[13px] disabled:opacity-60" id="getCurrentLocationBtn" type="button">Get current location</button>
+</div>
+</div>
+</dialog>
+<!-- Incident Submission Modal -->
+<div class="fixed inset-0 z-[60] items-end sm:items-center justify-center bg-[#0B0D0F]/50 backdrop-blur-sm p-0 sm:p-4 hidden" id="reportSubmissionModal" role="dialog" aria-modal="true" aria-labelledby="reportSubmissionHeading">
+<div class="w-full max-w-[500px] bg-white rounded-t-2xl sm:rounded-2xl max-h-[90vh] flex flex-col overflow-hidden shadow-2xl border border-[#CFD5DC]">
+<div class="px-4 py-3 bg-[#F7F8FA] border-b border-[#D5DBE1] flex items-center justify-between flex-shrink-0">
+<h2 class="font-['Plus_Jakarta_Sans'] font-bold text-[16px] text-[#0B0D0F]" id="reportSubmissionHeading">Report an incident</h2>
+<button aria-label="Close report form" class="w-8 h-8 rounded-full bg-white border border-[#D5DBE1] flex items-center justify-center text-[#525A65] hover:text-[#0B0D0F] hover:bg-[#E6E9EC] transition-colors" id="closeReportSubmissionBtn" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<form class="p-4 overflow-y-auto flex flex-col gap-3" id="reportSubmissionForm">
+<label class="flex flex-col gap-1 text-[12px] font-semibold text-[#0B0D0F]" for="reportTitleInput">
+Incident title
+<input class="w-full rounded-lg border border-[#CFD5DC] px-3 py-2.5 text-[14px] font-normal text-[#0B0D0F] focus:border-[#2BC48A] focus:ring-[#2BC48A]" id="reportTitleInput" name="title" type="text" maxlength="160" required>
+</label>
+<label class="flex flex-col gap-1 text-[12px] font-semibold text-[#0B0D0F]" for="reportDescriptionInput">
+Description
+<textarea class="w-full rounded-lg border border-[#CFD5DC] px-3 py-2.5 text-[14px] font-normal text-[#0B0D0F] focus:border-[#2BC48A] focus:ring-[#2BC48A]" id="reportDescriptionInput" name="description" rows="4" required></textarea>
+</label>
+<label class="flex flex-col gap-1 text-[12px] font-semibold text-[#0B0D0F]" for="reportCategoryInput">
+Category
+<select class="w-full rounded-lg border border-[#CFD5DC] px-3 py-2.5 text-[14px] font-normal text-[#0B0D0F] focus:border-[#2BC48A] focus:ring-[#2BC48A]" id="reportCategoryInput" name="category" required>
+<option value="">Select a category</option>
+<option value="accident">Accident</option>
+<option value="fighting">Fighting</option>
+<option value="rioting">Rioting</option>
+<option value="other">Other</option>
+</select>
+</label>
+<fieldset class="rounded-lg border border-[#D5DBE1] p-3">
+<legend class="px-1 text-[12px] font-semibold text-[#0B0D0F]">Incident location</legend>
+<p class="text-[12px] text-[#525A65] mb-2" id="reportLocationStatus" aria-live="polite">Capture your location or enter coordinates.</p>
+<div class="grid grid-cols-2 gap-2">
+<label class="flex flex-col gap-1 text-[11px] font-semibold text-[#525A65]" for="reportLatitudeInput">
+Latitude
+<input class="w-full rounded-lg border border-[#CFD5DC] px-3 py-2 text-[14px] font-normal text-[#0B0D0F] focus:border-[#2BC48A] focus:ring-[#2BC48A]" id="reportLatitudeInput" name="latitude" type="number" step="any" min="-90" max="90" required>
+</label>
+<label class="flex flex-col gap-1 text-[11px] font-semibold text-[#525A65]" for="reportLongitudeInput">
+Longitude
+<input class="w-full rounded-lg border border-[#CFD5DC] px-3 py-2 text-[14px] font-normal text-[#0B0D0F] focus:border-[#2BC48A] focus:ring-[#2BC48A]" id="reportLongitudeInput" name="longitude" type="number" step="any" min="-180" max="180" required>
+</label>
+</div>
+<button class="mt-2 px-3 py-2 rounded-lg bg-[#E6E9EC] text-[#0B0D0F] text-[12px] font-semibold hover:bg-[#D5DBE1] disabled:opacity-60" id="captureReportLocationBtn" type="button">Use current location</button>
+</fieldset>
+<label class="flex flex-col gap-1 text-[12px] font-semibold text-[#0B0D0F]" for="reportPhotoInput">
+Photo (optional)
+<input class="w-full rounded-lg border border-[#CFD5DC] px-3 py-2 text-[13px] font-normal text-[#525A65] file:mr-3 file:rounded-md file:border-0 file:bg-[#E6E9EC] file:px-3 file:py-1.5 file:text-[12px] file:font-semibold file:text-[#0B0D0F]" id="reportPhotoInput" name="photo" type="file" accept="image/*">
+<span class="text-[11px] font-normal text-[#525A65]">Images are limited to 2 MB; larger photos will be resized and compressed.</span>
+</label>
+<p class="hidden rounded-lg border border-[#FECACA] bg-[#FEF2F2] px-3 py-2 text-[12px] text-[#B91C1C]" id="reportSubmissionStatus" role="alert" aria-live="polite"></p>
+<button class="w-full min-h-[44px] rounded-lg bg-[#2BC48A] hover:bg-[#178A5E] disabled:opacity-60 text-[#0B0D0F] font-semibold text-[14px] flex items-center justify-center gap-2 transition-colors" id="reportSubmitBtn" type="submit">
+<span id="reportSubmitLabel">Submit report</span>
+<span class="material-symbols-outlined text-[18px] hidden animate-spin" id="reportSubmitSpinner">progress_activity</span>
+</button>
+</form>
+</div>
+</div>
+<!-- Toast Notification -->
+<div class="fixed top-5 left-1/2 -translate-x-1/2 z-50 items-center gap-2 px-3.5 py-2 rounded-full bg-[#0B0D0F] text-white shadow-lg text-[13px] font-medium font-[&#39;Inter&#39;] hidden" id="statusToast">
+<span class="material-symbols-outlined text-[#2BC48A] text-[16px]">check_circle</span>
+<span id="toastMessage">Feed updated</span>
+</div>
+<script src="cordova.js"></script>
+<script src="js/geolocation.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabaseClient.js"></script>
+<script src="js/feed.js"></script>
+
+
+</body></html>

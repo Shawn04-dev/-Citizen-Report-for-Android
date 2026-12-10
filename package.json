@@ -1,0 +1,32 @@
+{
+  "name": "com.shawn.citizenreport",
+  "displayName": "Citizen Report",
+  "version": "1.0.0",
+  "description": "Citizen Report mobile app built with Apache Cordova.",
+  "main": "index.js",
+  "scripts": {
+    "android:build": "cordova build android",
+    "android:run": "cordova run android",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "ecosystem:cordova"
+  ],
+  "author": "Citizen Report Team",
+  "license": "Apache-2.0",
+  "devDependencies": {
+    "cordova": "^13.0.0",
+    "cordova-android": "^15.1.0",
+    "cordova-plugin-geolocation": "^5.0.0"
+  },
+  "cordova": {
+    "platforms": [
+      "android"
+    ],
+    "plugins": {
+      "cordova-plugin-geolocation": {
+        "GPS_REQUIRED": "true"
+      }
+    }
+  }
+}

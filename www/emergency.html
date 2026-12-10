@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' data: https://ssl.gstatic.com; script-src 'self' 'unsafe-eval' https://ssl.gstatic.com https://cdn.tailwindcss.com; connect-src 'self' https://hvajxyhwwdaclhydaccr.supabase.co wss://hvajxyhwwdaclhydaccr.supabase.co; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://hvajxyhwwdaclhydaccr.supabase.co;">
+<title>Emergency numbers - Citizen Report</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  html, body { margin: 0; min-height: 100%; background: #E6E9EC; }
+  body { color: #0B0D0F; font-family: Inter, sans-serif; }
+  @media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  }
+</style>
+</head>
+<body class="min-h-screen bg-[#E6E9EC] text-[#0B0D0F] antialiased">
+<header class="sticky top-0 z-10 border-b border-[#D5DBE1] bg-[#E6E9EC]/95 backdrop-blur">
+  <div class="mx-auto flex min-h-14 max-w-[500px] items-center justify-between px-4">
+    <a class="flex items-center gap-2 font-['Plus_Jakarta_Sans'] font-bold" href="feed.html">
+      <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#0B0D0F]" aria-hidden="true">
+        <svg class="h-5 w-5" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M16 3.5L6 7.5V14.5C6 21 10.3 26.8 16 28.5C21.7 26.8 26 21 26 14.5V7.5L16 3.5Z" stroke="#2BC48A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+          <circle cx="16" cy="14" r="3.2" fill="#2BC48A"></circle>
+          <path d="M16 17.2V20.2" stroke="#2BC48A" stroke-width="2" stroke-linecap="round"></path>
+        </svg>
+      </span>
+      Citizen Report
+    </a>
+    <a class="inline-flex h-10 w-10 items-center justify-center rounded-full text-[#525A65] hover:bg-black/5 hover:text-[#0B0D0F]" href="feed.html" aria-label="Back to Feed" title="Back to Feed">
+      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M19 12H5"></path>
+        <path d="m12 19-7-7 7-7"></path>
+      </svg>
+    </a>
+  </div>
+</header>
+<main class="mx-auto flex w-full max-w-[500px] flex-col gap-3 px-4 pb-8 pt-5">
+  <div>
+    <p class="text-[11px] font-bold uppercase tracking-wider text-[#006c49]">Emergency help</p>
+    <h1 class="mt-1 font-['Plus_Jakarta_Sans'] text-[22px] font-bold">Emergency numbers</h1>
+    <p class="mt-1 text-[13px] leading-relaxed text-[#525A65]">If someone is in immediate danger, call your local emergency service. Tap a number to place a call.</p>
+  </div>
+  <section class="rounded-xl border-2 border-[#2BC48A] bg-white p-4 shadow-sm" aria-labelledby="emergency112Title">
+    <div class="flex items-start justify-between gap-3">
+      <div>
+        <p class="text-[11px] font-bold uppercase tracking-wider text-[#006c49]">Primary national emergency line</p>
+        <h2 class="mt-1 font-['Plus_Jakarta_Sans'] text-[20px] font-bold" id="emergency112Title"><a href="tel:112" aria-label="Call national emergency number 112">112</a></h2>
+        <p class="mt-1 text-[13px] leading-relaxed text-[#525A65]">Police, fire, ambulance, and disaster response.</p>
+      </div>
+      <a class="shrink-0 rounded-lg bg-[#2BC48A] px-4 py-2 text-[13px] font-bold" href="tel:112" aria-label="Call national emergency number 112">Call 112</a>
+    </div>
+  </section>
+  <section class="flex flex-col gap-2" aria-label="Other emergency numbers">
+    <article class="rounded-xl border border-[#D5DBE1] bg-white p-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h2 class="font-['Plus_Jakarta_Sans'] text-[17px] font-bold"><a href="tel:199" aria-label="Call emergency number 199">199</a></h2>
+          <p class="text-[13px] font-semibold">Additional emergency line</p>
+          <p class="mt-1 text-[12px] leading-relaxed text-[#525A65]">Sources differ on whether this line covers police only or police, fire, and ambulance. Confirm availability; use 112 if it does not connect.</p>
+        </div>
+        <a class="shrink-0 rounded-lg border border-[#D5DBE1] px-3 py-2 text-[13px] font-semibold" href="tel:199" aria-label="Call emergency number 199">Call</a>
+      </div>
+    </article>
+    <article class="rounded-xl border border-[#D5DBE1] bg-white p-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h2 class="font-['Plus_Jakarta_Sans'] text-[17px] font-bold"><a href="tel:122" aria-label="Call FRSC emergency number 122">122</a></h2>
+          <p class="text-[13px] font-semibold">Federal Road Safety Corps (FRSC)</p>
+          <p class="mt-1 text-[12px] leading-relaxed text-[#525A65]">Road crashes and other road-safety emergencies.</p>
+        </div>
+        <a class="shrink-0 rounded-lg border border-[#D5DBE1] px-3 py-2 text-[13px] font-semibold" href="tel:122" aria-label="Call FRSC emergency number 122">Call</a>
+      </div>
+    </article>
+    <article class="rounded-xl border border-[#D5DBE1] bg-white p-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h2 class="font-['Plus_Jakarta_Sans'] text-[17px] font-bold"><a href="tel:767" aria-label="Call Lagos State emergency number 767">767</a></h2>
+          <p class="text-[13px] font-semibold">Lagos State emergency line</p>
+          <p class="mt-1 text-[12px] leading-relaxed text-[#525A65]">Lagos State emergency and response services; availability is regional.</p>
+        </div>
+        <a class="shrink-0 rounded-lg border border-[#D5DBE1] px-3 py-2 text-[13px] font-semibold" href="tel:767" aria-label="Call Lagos State emergency number 767">Call</a>
+      </div>
+    </article>
+  </section>
+  <aside class="rounded-lg border border-[#D5DBE1] bg-white p-3 text-[11px] leading-relaxed text-[#525A65]">
+    Emergency-line coverage can change and may depend on location or mobile network. 112 is the recommended first call nationwide. The listed alternatives are reported in <a class="font-semibold text-[#006c49] underline" href="https://emergencyresponseafrica.com/nigeria-emergency-number/" target="_blank" rel="noopener">Emergency Response Africa’s directory</a> and <a class="font-semibold text-[#006c49] underline" href="https://nigerianqueries.com/emergency-help-lines-in-nigeria/" target="_blank" rel="noopener">Nigerian Queries’ directory</a>. Their descriptions of 199 differ; confirm numbers and service coverage with the relevant agencies before release.
+  </aside>
+</main>
+</body>
+</html>

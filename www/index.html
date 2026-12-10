@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: https://ssl.gstatic.com; script-src 'self' 'unsafe-eval' https://ssl.gstatic.com https://cdn.tailwindcss.com https://cdn.jsdelivr.net; connect-src 'self' https://hvajxyhwwdaclhydaccr.supabase.co wss://hvajxyhwwdaclhydaccr.supabase.co; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; media-src *; img-src 'self' data: blob: content: https://hvajxyhwwdaclhydaccr.supabase.co;">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="msapplication-tap-highlight" content="no">
+    <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover">
+    <meta name="color-scheme" content="light">
+    <title>Citizen Report</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Open+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+    <div class="app app-view active" aria-hidden="false">
+        <main class="reveal-container" aria-label="Citizen Report loading">
+            <div>
+                <div class="ping-ring" aria-hidden="true"></div>
+                <div aria-hidden="true">
+                    <svg viewBox="0 0 32 32" width="32" height="32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M16 3.5L6 7.5V14.5C6 21 10.3 26.8 16 28.5C21.7 26.8 26 21 26 14.5V7.5L16 3.5Z" stroke="#2BC48A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+                        <circle cx="16" cy="14" r="3.2" fill="#2BC48A"></circle>
+                        <path d="M16 17.2V20.2" stroke="#2BC48A" stroke-width="2" stroke-linecap="round"></path>
+                    </svg>
+                </div>
+            </div>
+            <h1>Citizen Report</h1>
+            <p>Community Safety &amp; Live Alerts</p>
+            <div role="progressbar" aria-label="Application loading" aria-valuemin="0" aria-valuemax="100">
+                <span class="progress-bar"></span>
+            </div>
+        </main>
+    </div>
+
+    <main id="landing-view" class="app-view bg-[#E6E9EC] flex flex-col justify-center items-center p-0 sm:py-6 selection:bg-[#2BC48A]/20" aria-hidden="true">
+        <div class="w-full max-w-[420px] min-h-[100dvh] flex flex-col justify-between px-5 pt-8 pb-7 mx-auto relative select-none">
+            <header class="w-full">
+                <div class="flex items-center justify-between mb-6">
+                    <div class="flex items-center gap-2">
+                        <div class="w-7 h-7 rounded-lg bg-[#0B0D0F] flex items-center justify-center shadow-sm" aria-hidden="true">
+                            <svg class="w-5 h-5" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <path d="M16 3.5L6 7.5V14.5C6 21 10.3 26.8 16 28.5C21.7 26.8 26 21 26 14.5V7.5L16 3.5Z" stroke="#2BC48A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+                                <circle cx="16" cy="14" r="3.2" fill="#2BC48A"></circle>
+                                <path d="M16 17.2V20.2" stroke="#2BC48A" stroke-width="2" stroke-linecap="round"></path>
+                            </svg>
+                        </div>
+                        <span class="font-headline font-semibold text-[15px] tracking-tight text-[#0B0D0F]">Citizen Report</span>
+                    </div>
+                    <button id="skipBtn" class="text-[13px] font-medium text-[#525A65] hover:text-[#0B0D0F] px-2 py-1 rounded transition-colors" aria-label="Skip to login" type="button">Skip</button>
+                </div>
+                <div class="space-y-1.5 mb-5">
+                    <h1 class="font-headline font-bold text-[28px] sm:text-[30px] leading-[1.18] tracking-[-0.02em] text-[#0B0D0F]">Spot an incident.<br>Alert your area fast.</h1>
+                    <p class="font-body text-[14px] text-[#525A65] leading-relaxed max-w-[340px]">A verified community network to document public safety threats with GPS precision.</p>
+                </div>
+            </header>
+
+            <section class="w-full my-auto py-1" aria-label="Feature Carousel">
+                <div id="carouselContainer" class="w-full overflow-hidden cursor-grab active:cursor-grabbing touch-pan-y">
+                    <div id="carouselTrack" class="carousel-track">
+                        <div class="carousel-slide is-active" data-index="0">
+                            <div class="glass-card p-6 flex flex-col items-center text-center">
+                                <div class="w-full h-36 flex items-center justify-center mb-4 relative">
+                                    <svg class="w-48 h-32" viewBox="0 0 200 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                        <line x1="20" y1="108" x2="180" y2="108" stroke="#D1D6DC" stroke-width="1.5" stroke-dasharray="4 4"></line>
+                                        <ellipse cx="100" cy="108" rx="36" ry="12" stroke="#2BC48A" stroke-width="1.5" opacity="0.4" class="animate-ping-slow"></ellipse>
+                                        <ellipse cx="100" cy="108" rx="20" ry="7" stroke="#2BC48A" stroke-width="2"></ellipse>
+                                        <path class="stroke-draw stroke-draw-delay-2" d="M60 48L46 40M140 48L154 40M100 20V8" stroke="#2BC48A" stroke-width="2.5" stroke-linecap="round"></path>
+                                        <path class="stroke-draw" d="M100 102C100 102 128 72 128 48C128 32.536 115.464 20 100 20C84.536 20 72 32.536 72 48C72 72 100 102 100 102Z" stroke="#0B0D0F" stroke-width="2.5" stroke-linejoin="round" fill="#FFFFFF" fill-opacity="0.8"></path>
+                                        <path class="stroke-draw stroke-draw-delay-1" d="M100 38V54" stroke="#0B0D0F" stroke-width="2.5" stroke-linecap="round"></path>
+                                        <circle cx="100" cy="62" r="1.8" fill="#2BC48A"></circle>
+                                        <rect x="25" y="74" width="46" height="18" rx="9" fill="#0B0D0F"></rect>
+                                        <text x="48" y="86" fill="#FFFFFF" font-family="'Open Sans', sans-serif" font-size="8.5" font-weight="600" text-anchor="middle">ACCIDENT</text>
+                                        <rect x="130" y="74" width="45" height="18" rx="9" fill="#2BC48A"></rect>
+                                        <text x="152.5" y="86" fill="#0B0D0F" font-family="'Open Sans', sans-serif" font-size="8.5" font-weight="700" text-anchor="middle">RIOTING</text>
+                                    </svg>
+                                </div>
+                                <h2 class="font-headline font-bold text-[18px] text-[#0B0D0F] tracking-tight mb-1.5">Spot accidents &amp; unrest</h2>
+                                <p class="font-caption text-[13.5px] text-[#525A65] leading-snug max-w-[280px]">Immediately flag public emergencies, fighting, road hazards, or demonstrations as they emerge.</p>
+                            </div>
+                        </div>
+                        <div class="carousel-slide" data-index="1">
+                            <div class="glass-card p-6 flex flex-col items-center text-center">
+                                <div class="w-full h-36 flex items-center justify-center mb-4 relative">
+                                    <svg class="w-48 h-32" viewBox="0 0 200 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                        <line x1="20" y1="114" x2="180" y2="114" stroke="#D1D6DC" stroke-width="1.5" stroke-dasharray="4 4"></line>
+                                        <circle cx="64" cy="52" r="30" stroke="#D1D6DC" stroke-width="1.5" stroke-dasharray="3 3"></circle>
+                                        <line x1="64" y1="16" x2="64" y2="88" stroke="#2BC48A" stroke-width="1.5" stroke-linecap="round" opacity="0.6"></line>
+                                        <line x1="28" y1="52" x2="100" y2="52" stroke="#2BC48A" stroke-width="1.5" stroke-linecap="round" opacity="0.6"></line>
+                                        <circle cx="64" cy="52" r="4" fill="#2BC48A"></circle>
+                                        <g transform="translate(68, 26)">
+                                            <rect class="stroke-draw" x="12" y="16" width="76" height="54" rx="10" stroke="#0B0D0F" stroke-width="2.5" fill="#FFFFFF" fill-opacity="0.9"></rect>
+                                            <path class="stroke-draw" d="M30 16L35 9H55L60 16" stroke="#0B0D0F" stroke-width="2.5" stroke-linejoin="round"></path>
+                                            <circle class="stroke-draw stroke-draw-delay-1" cx="50" cy="43" r="16" stroke="#0B0D0F" stroke-width="2.5"></circle>
+                                            <circle cx="50" cy="43" r="8" fill="#0B0D0F"></circle>
+                                            <circle cx="47" cy="40" r="2.5" fill="#2BC48A"></circle>
+                                            <circle cx="74" cy="27" r="2.5" fill="#2BC48A"></circle>
+                                        </g>
+                                        <g transform="translate(56, 94)">
+                                            <rect x="0" y="0" width="94" height="20" rx="6" fill="#0B0D0F"></rect>
+                                            <text x="47" y="13.5" fill="#2BC48A" font-family="'Open Sans', sans-serif" font-size="9" font-weight="600" text-anchor="middle" letter-spacing="0.5">37.7749° N, 122.4194°</text>
+                                        </g>
+                                    </svg>
+                                </div>
+                                <h2 class="font-headline font-bold text-[18px] text-[#0B0D0F] tracking-tight mb-1.5">Share photos &amp; exact GPS pin</h2>
+                                <p class="font-caption text-[13.5px] text-[#525A65] leading-snug max-w-[280px]">Attach high-resolution visuals with timestamped coordinates so responders arrive at the right block.</p>
+                            </div>
+                        </div>
+                        <div class="carousel-slide" data-index="2">
+                            <div class="glass-card p-6 flex flex-col items-center text-center">
+                                <div class="w-full h-36 flex items-center justify-center mb-4 relative">
+                                    <svg class="w-48 h-32" viewBox="0 0 200 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                        <path class="stroke-draw" d="M152 24C164 36 170 50 170 65C170 80 164 94 152 106" stroke="#2BC48A" stroke-width="2" stroke-linecap="round"></path>
+                                        <path class="stroke-draw stroke-draw-delay-1" d="M165 14C180 28 188 46 188 65C188 84 180 102 165 116" stroke="#2BC48A" stroke-width="2" stroke-linecap="round" opacity="0.45"></path>
+                                        <rect x="22" y="18" width="118" height="38" rx="8" stroke="#D1D6DC" stroke-width="1.5" fill="#FFFFFF" fill-opacity="0.6"></rect>
+                                        <circle cx="36" cy="37" r="5" fill="#D1D6DC"></circle>
+                                        <line x1="48" y1="33" x2="105" y2="33" stroke="#D1D6DC" stroke-width="2" stroke-linecap="round"></line>
+                                        <line x1="48" y1="41" x2="85" y2="41" stroke="#E6E9EC" stroke-width="2" stroke-linecap="round"></line>
+                                        <g transform="translate(30, 48)">
+                                            <rect class="stroke-draw" x="0" y="0" width="128" height="56" rx="10" stroke="#0B0D0F" stroke-width="2.5" fill="#FFFFFF"></rect>
+                                            <rect x="10" y="10" width="8" height="8" rx="4" fill="#2BC48A"></rect>
+                                            <line x1="24" y1="14" x2="90" y2="14" stroke="#0B0D0F" stroke-width="2.5" stroke-linecap="round"></line>
+                                            <line x1="10" y1="28" x2="114" y2="28" stroke="#525A65" stroke-width="1.8" stroke-linecap="round"></line>
+                                            <line x1="10" y1="36" x2="80" y2="36" stroke="#D1D6DC" stroke-width="1.8" stroke-linecap="round"></line>
+                                            <circle cx="112" cy="14" r="6" fill="#0B0D0F"></circle>
+                                            <path d="M109.5 14L111 15.5L114.5 12" stroke="#2BC48A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                        </g>
+                                    </svg>
+                                </div>
+                                <h2 class="font-headline font-bold text-[18px] text-[#0B0D0F] tracking-tight mb-1.5">Real-time community alerts</h2>
+                                <p class="font-caption text-[13.5px] text-[#525A65] leading-snug max-w-[280px]">Stay informed with citizen reports nearby and avoid dangerous delays or perimeter closures.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex items-center justify-center gap-2 mt-5" role="tablist" aria-label="Slide Selection">
+                    <button class="indicator-dot w-6 h-2 rounded-full bg-[#2BC48A] transition-all duration-300" data-slide="0" aria-label="Go to slide 1" aria-selected="true" role="tab" type="button"></button>
+                    <button class="indicator-dot w-2 h-2 rounded-full bg-[#D1D6DC] hover:bg-[#525A65] transition-all duration-300" data-slide="1" aria-label="Go to slide 2" aria-selected="false" role="tab" type="button"></button>
+                    <button class="indicator-dot w-2 h-2 rounded-full bg-[#D1D6DC] hover:bg-[#525A65] transition-all duration-300" data-slide="2" aria-label="Go to slide 3" aria-selected="false" role="tab" type="button"></button>
+                </div>
+            </section>
+
+            <footer class="w-full space-y-3 pt-3">
+                <button id="btnCreateAccount" class="w-full py-4 px-6 rounded-xl bg-[#2BC48A] hover:bg-[#25B07B] active:bg-[#178A5E] text-[#0B0D0F] font-headline font-bold text-[15px] tracking-tight transition-all duration-150 shadow-[0_4px_16px_rgba(43,196,138,0.28)] flex items-center justify-center gap-2" type="button">
+                    <span>Create Account</span>
+                    <svg class="w-4 h-4 text-[#0B0D0F]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"></path>
+                    </svg>
+                </button>
+                <button id="btnLogin" class="w-full py-3.5 px-6 rounded-xl bg-[#0B0D0F] hover:bg-[#181B1F] active:bg-[#000000] text-white font-headline font-semibold text-[15px] tracking-tight transition-all duration-150 shadow-sm flex items-center justify-center" type="button">
+                    <span>Log In</span>
+                </button>
+                <p class="font-caption text-[11.5px] text-[#525A65] text-center pt-1 leading-normal">By continuing, you agree to public safety guidelines &amp; verified location reporting.</p>
+            </footer>
+        </div>
+    </main>
+
+    <main id="auth-view" class="app-view min-h-[100dvh] bg-background font-body-large text-on-surface" aria-hidden="true">
+        <div class="min-h-[100dvh] max-w-md mx-auto bg-background flex flex-col relative">
+            <div class="w-full flex-1 bg-background flex items-center justify-center p-space-md">
+                <div class="w-full max-w-[420px] mx-auto py-6 px-4 flex flex-col justify-between min-h-[calc(100dvh-2rem)]">
+                    <div class="flex flex-col space-y-6">
+                        <div class="flex items-center space-x-2.5">
+                            <div class="w-8 h-8 rounded-lg bg-on-surface flex items-center justify-center text-surface shadow-sm" aria-hidden="true">
+                                <svg class="w-5 h-5" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                    <path d="M16 3.5L6 7.5V14.5C6 21 10.3 26.8 16 28.5C21.7 26.8 26 21 26 14.5V7.5L16 3.5Z" stroke="#2BC48A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+                                    <circle cx="16" cy="14" r="3.2" fill="#2BC48A"></circle>
+                                    <path d="M16 17.2V20.2" stroke="#2BC48A" stroke-width="2" stroke-linecap="round"></path>
+                                </svg>
+                            </div>
+                            <div class="flex flex-col">
+                                <span class="font-headline-sm text-headline-sm text-on-surface tracking-tight leading-none">Citizen Report</span>
+                                <span class="font-status-badge text-[10px] tracking-wider uppercase text-secondary font-semibold mt-0.5">Civil Civic Network</span>
+                            </div>
+                        </div>
+                        <div class="flex flex-col space-y-1.5">
+                            <h1 class="font-display-bold text-display-bold text-on-surface tracking-tight" id="screen-title">Sign in to continue</h1>
+                            <p class="font-body-medium text-body-medium text-secondary" id="screen-subtitle">Enter your details to view or report community incidents.</p>
+                        </div>
+                        <div class="bg-surface-container-lowest rounded-xl shadow-sm p-4 relative overflow-hidden">
+                            <div aria-label="Authentication Mode" class="w-full bg-surface-container-low p-1 rounded-xl flex items-center mb-4" role="tablist">
+                                <button aria-selected="true" class="flex-1 py-1.5 text-center rounded-lg font-label-field text-label-field font-semibold text-on-surface bg-surface shadow-xs transition-all duration-200" id="tab-login" role="tab" type="button">Log In</button>
+                                <button aria-selected="false" class="flex-1 py-1.5 text-center rounded-lg font-label-field text-label-field font-medium text-secondary hover:text-on-surface transition-all duration-200" id="tab-signup" role="tab" type="button">Sign Up</button>
+                            </div>
+                            <div class="hidden mb-5 p-3 rounded-lg bg-error-container text-on-error-container flex items-start space-x-2.5" id="form-feedback" role="alert">
+                                <span class="material-symbols-outlined text-[18px] text-error flex-shrink-0 mt-0.5" aria-hidden="true">error</span>
+                                <div class="flex-1">
+                                    <p class="font-body-small text-body-small font-medium leading-snug" id="feedback-message">Please verify all required fields.</p>
+                                </div>
+                            </div>
+                            <form class="flex flex-col space-y-3" id="auth-form" novalidate>
+                                <div class="flex flex-col space-y-1.5 hidden transition-all duration-300" id="field-fullname-wrapper">
+                                    <label class="font-label-field text-label-field text-on-surface" for="input-fullname">Full Name</label>
+                                    <div class="relative">
+                                        <input autocomplete="name" class="w-full h-[40px] px-3.5 bg-surface-container-lowest text-on-surface font-body-large text-body-large rounded-lg placeholder:text-secondary-fixed-dim focus:outline-none focus:bg-surface transition-all shadow-xs" id="input-fullname" name="fullname" placeholder="Jane Doe" type="text">
+                                    </div>
+                                </div>
+                                <div class="flex flex-col space-y-1.5">
+                                    <label class="font-label-field text-label-field text-on-surface" for="input-email">Email Address</label>
+                                    <div class="relative">
+                                        <input autocomplete="email" class="w-full h-[40px] px-3.5 bg-surface-container-lowest text-on-surface font-body-large text-body-large rounded-lg placeholder:text-secondary-fixed-dim focus:outline-none focus:bg-surface transition-all shadow-xs" id="input-email" name="email" placeholder="name@example.com" required type="email">
+                                    </div>
+                                </div>
+                                <div class="flex flex-col space-y-1.5">
+                                    <div class="flex justify-between items-center">
+                                        <label class="font-label-field text-label-field text-on-surface" for="input-password">Password</label>
+                                    </div>
+                                    <div class="relative flex items-center">
+                                        <input autocomplete="current-password" class="w-full h-[40px] pl-3.5 pr-11 bg-surface-container-lowest text-on-surface font-body-large text-body-large rounded-lg placeholder:text-secondary-fixed-dim focus:outline-none focus:bg-surface transition-all shadow-xs" id="input-password" name="password" placeholder="••••••••" required type="password">
+                                        <button aria-label="Toggle password visibility" class="absolute right-3 p-1 text-secondary hover:text-on-surface flex items-center justify-center transition-colors focus:outline-none" id="toggle-password" type="button">
+                                            <span class="material-symbols-outlined text-[20px]" id="icon-eye-open">visibility</span>
+                                            <span class="material-symbols-outlined text-[20px] hidden" id="icon-eye-closed">visibility_off</span>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="hidden text-secondary font-body-small text-body-small flex items-center space-x-1 pt-0.5" id="password-hint">
+                                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">info</span>
+                                    <span>Password is required.</span>
+                                </div>
+                                <div class="pt-2">
+                                    <button class="w-full h-[44px] bg-primary-container hover:bg-primary text-on-primary font-label-interactive text-label-interactive rounded-lg shadow-sm flex items-center justify-center space-x-2 transition-all active:scale-[0.99] cursor-pointer" id="btn-submit" type="submit">
+                                        <span class="hidden w-4 h-4 rounded-full animate-spin" id="submit-spinner" aria-hidden="true"></span>
+                                        <span id="submit-text">Log In</span>
+                                    </button>
+                                </div>
+                            </form>
+                            <div class="hidden mt-4 pt-3 text-center" id="terms-container">
+                                <p class="font-body-small text-body-small text-secondary leading-snug">By registering, you agree to verified civic reporting guidelines and regional safety standards.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-center space-x-1.5 text-center">
+                            <span class="font-body-medium text-body-medium text-secondary" id="switch-prompt">New here?</span>
+                            <button class="font-body-medium text-body-medium font-semibold text-on-surface underline underline-offset-4 decoration-2 decoration-primary-container hover:text-primary transition-all" id="switch-action-btn" type="button">Switch to Sign Up</button>
+                        </div>
+                    </div>
+                    <div class="mt-8 pt-4 pb-2 text-center">
+                        <div class="inline-flex items-center space-x-1.5 bg-surface-container px-3 py-1.5 rounded-full">
+                            <span class="material-symbols-outlined text-[15px] text-primary" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">verified_user</span>
+                            <p class="font-status-caption text-[11px] text-secondary tracking-normal">No OTP required. Instant access on verified community protocol.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="cordova.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabaseClient.js"></script>
+    <script src="js/App.js"></script>
+    <script src="js/index.js"></script>
+</body>
+</html>

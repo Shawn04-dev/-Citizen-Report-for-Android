@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<widget id="com.shawn.citizenreport" version="1.0.0" xmlns="http://www.w3.org/ns/widgets" xmlns:cdv="http://cordova.apache.org/ns/1.0">
+    <name>Citizen Report</name>
+    <description>Citizen Report helps communities document and share local safety incidents.</description>
+    <author>Citizen Report Team</author>
+    <content src="index.html" />
+    <access origin="https://cdn.tailwindcss.com" />
+    <access origin="https://cdn.jsdelivr.net" />
+    <access origin="https://hvajxyhwwdaclhydaccr.supabase.co" />
+    <access origin="https://fonts.googleapis.com" />
+    <access origin="https://fonts.gstatic.com" />
+    <allow-intent href="https://*/*" />
+    <allow-intent href="tel:*" />
+</widget>

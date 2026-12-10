@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' data: https://ssl.gstatic.com; script-src 'self' 'unsafe-eval' https://ssl.gstatic.com https://cdn.tailwindcss.com https://cdn.jsdelivr.net; connect-src 'self' https://hvajxyhwwdaclhydaccr.supabase.co wss://hvajxyhwwdaclhydaccr.supabase.co; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; media-src *; img-src 'self' data: blob: content: https://hvajxyhwwdaclhydaccr.supabase.co;">
+<title>My Reports - Citizen Report</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Open+Sans:wght@500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style>
+  html, body { margin: 0; min-height: 100%; background: #E6E9EC; }
+  body { color: #0B0D0F; font-family: Inter, sans-serif; overscroll-behavior: none; }
+  ::-webkit-scrollbar { display: none; }
+  @media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body class="bg-[#E6E9EC] text-[#0B0D0F] antialiased min-h-screen">
+<header class="sticky top-0 z-40 bg-[#E6E9EC]/95 backdrop-blur-md border-b border-[#D5DBE1]/70">
+<div class="max-w-[500px] mx-auto px-4 pt-3">
+<div class="flex items-center justify-between min-h-11">
+<a class="flex items-center gap-2" href="feed.html" aria-label="Citizen Report Feed">
+<span class="w-8 h-8 rounded-lg bg-[#0B0D0F] flex items-center justify-center" aria-hidden="true">
+<svg class="w-5 h-5" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M16 3.5L6 7.5V14.5C6 21 10.3 26.8 16 28.5C21.7 26.8 26 21 26 14.5V7.5L16 3.5Z" stroke="#2BC48A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+<circle cx="16" cy="14" r="3.2" fill="#2BC48A"></circle>
+<path d="M16 17.2V20.2" stroke="#2BC48A" stroke-width="2" stroke-linecap="round"></path>
+</svg>
+</span>
+<span class="font-['Plus_Jakarta_Sans'] font-bold text-[18px] tracking-[-0.02em]">Citizen Report</span>
+</a>
+<div class="relative">
+<button id="headerProfileBtn" class="inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-lg text-[#525A65] hover:text-[#0B0D0F] hover:bg-black/5 transition-colors" type="button" aria-label="View user profile" title="User Profile" aria-expanded="false" aria-controls="profileDropdown">
+<span class="material-symbols-outlined text-[22px]" aria-hidden="true">account_circle</span>
+</button>
+<div id="profileDropdown" class="hidden absolute right-0 top-full mt-2 w-72 sm:w-80 bg-white rounded-[14px] border border-[#D5DBE1] shadow-[0_10px_25px_-5px_rgba(0,0,0,0.1),0_8px_10px_-6px_rgba(0,0,0,0.06)] z-50 overflow-hidden text-[#0B0D0F]">
+<div class="p-3.5 bg-[#F7F8FA] border-b border-[#D5DBE1]">
+<div class="flex items-center gap-3">
+<div id="profileInitials" class="w-10 h-10 rounded-full bg-[#0B0D0F] text-[#2BC48A] flex items-center justify-center font-bold text-[14px] font-['Plus_Jakarta_Sans']">CR</div>
+<div class="flex-1 min-w-0">
+<h2 class="font-['Plus_Jakarta_Sans'] font-bold text-[14px] truncate" id="profileName">Citizen Report</h2>
+<p class="text-[12px] text-[#525A65] truncate" id="profileEmail"></p>
+</div>
+</div>
+</div>
+<div class="border-t border-[#D5DBE1] p-1.5 bg-[#F7F8FA]/60">
+<button id="dropdownLogoutBtn" type="button" class="w-full flex items-center gap-2.5 px-3 py-2 text-[12px] font-medium text-[#DC2626] hover:bg-[#FEF2F2] rounded-lg transition-colors text-left">
+<span class="material-symbols-outlined text-[16px]" aria-hidden="true">logout</span><span>Sign Out / Switch Account</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<nav aria-label="Filter reports by category" class="flex items-center gap-5 overflow-x-auto -mb-px pt-2" role="tablist">
+<button aria-selected="true" class="report-category-tab pb-2 relative flex items-center gap-1 text-[13px] whitespace-nowrap text-[#0B0D0F] font-semibold" data-category="all" role="tab" type="button">
+<span>All</span><span class="report-category-count text-[11px] tabular-nums">(0)</span><span class="tab-indicator absolute bottom-0 left-0 right-0 h-[2px] bg-[#0B0D0F] rounded-full"></span>
+</button>
+<button aria-selected="false" class="report-category-tab pb-2 relative flex items-center gap-1 text-[13px] whitespace-nowrap text-[#525A65] font-medium" data-category="accident" role="tab" type="button">
+<span>Accident</span><span class="report-category-count text-[11px] tabular-nums">(0)</span><span class="tab-indicator absolute bottom-0 left-0 right-0 h-[2px] bg-[#0B0D0F] rounded-full hidden"></span>
+</button>
+<button aria-selected="false" class="report-category-tab pb-2 relative flex items-center gap-1 text-[13px] whitespace-nowrap text-[#525A65] font-medium" data-category="fighting" role="tab" type="button">
+<span>Fighting</span><span class="report-category-count text-[11px] tabular-nums">(0)</span><span class="tab-indicator absolute bottom-0 left-0 right-0 h-[2px] bg-[#0B0D0F] rounded-full hidden"></span>
+</button>
+<button aria-selected="false" class="report-category-tab pb-2 relative flex items-center gap-1 text-[13px] whitespace-nowrap text-[#525A65] font-medium" data-category="rioting" role="tab" type="button">
+<span>Rioting</span><span class="report-category-count text-[11px] tabular-nums">(0)</span><span class="tab-indicator absolute bottom-0 left-0 right-0 h-[2px] bg-[#0B0D0F] rounded-full hidden"></span>
+</button>
+<button aria-selected="false" class="report-category-tab pb-2 relative flex items-center gap-1 text-[13px] whitespace-nowrap text-[#525A65] font-medium" data-category="other" role="tab" type="button">
+<span>Other</span><span class="report-category-count text-[11px] tabular-nums">(0)</span><span class="tab-indicator absolute bottom-0 left-0 right-0 h-[2px] bg-[#0B0D0F] rounded-full hidden"></span>
+</button>
+</nav>
+</div>
+</header>
+<main class="w-full max-w-[500px] mx-auto px-4 pt-5 pb-28 flex flex-col gap-3">
+<div class="flex items-center justify-between px-1">
+<h1 class="font-['Plus_Jakarta_Sans'] font-bold text-[20px]">My reports</h1>
+<span class="text-[12px] font-semibold text-[#525A65] tabular-nums" id="myReportsCount">0 Reports</span>
+</div>
+<a class="self-start px-1 text-[12px] font-semibold text-[#006c49] underline underline-offset-2" href="emergency.html">Emergency numbers</a>
+<p class="hidden p-3 rounded-lg bg-white border border-[#D5DBE1] text-[13px] text-[#525A65]" id="myReportsStatus" role="status">Loading your reports...</p>
+<p class="hidden p-3 rounded-lg bg-white border border-[#FECACA] text-[13px] text-[#B91C1C]" id="myReportsError" role="alert"></p>
+<section class="flex flex-col gap-2.5" id="myReportsList" aria-live="polite"></section>
+<section class="hidden flex-col items-center justify-center text-center p-8 bg-white border border-[#D5DBE1] rounded-xl my-2" id="myReportsEmpty">
+<div class="w-14 h-14 rounded-full bg-[#E6E9EC] flex items-center justify-center text-[#525A65] mb-3">
+<span class="material-symbols-outlined text-[28px]">assignment_late</span>
+</div>
+<h2 class="font-['Plus_Jakarta_Sans'] font-semibold text-[16px]">No reports yet</h2>
+<p class="text-[13px] text-[#525A65] mt-1.5">Reports you submit will appear here.</p>
+<a class="mt-4 px-4 py-2.5 rounded-lg bg-[#2BC48A] text-[#0B0D0F] font-semibold text-[13px]" href="feed.html">Go to Feed</a>
+</section>
+<section class="hidden flex-col items-center justify-center text-center p-8 bg-white border border-[#D5DBE1] rounded-xl my-2" id="myReportsFilterEmpty">
+<h2 class="font-['Plus_Jakarta_Sans'] font-semibold text-[16px]">No reports in this category</h2>
+<button class="mt-3 px-4 py-2 rounded-lg bg-[#0B0D0F] text-white text-[13px] font-semibold" id="showAllReportsBtn" type="button">Show all reports</button>
+</section>
+</main>
+<nav aria-label="Main navigation" class="fixed bottom-4 left-0 right-0 z-40 flex justify-center px-4">
+<div class="flex items-center gap-2 px-3 py-1.5 bg-white/80 backdrop-blur-md border border-white/90 rounded-full shadow-lg">
+<a class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[#525A65] text-[13px]" href="feed.html">
+<span class="material-symbols-outlined text-[19px]">dynamic_feed</span><span>Feed</span>
+</a>
+<a class="flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#2BC48A] text-[#0B0D0F] font-bold text-[13px]" href="feed.html" aria-label="Create a report">
+<span class="text-[18px] leading-none">+</span>
+</a>
+<a aria-current="page" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[#0B0D0F] font-semibold text-[13px]" href="myreports.html">
+<span class="material-symbols-outlined text-[19px]">assignment_late</span><span>Mine</span>
+</a>
+</div>
+</nav>
+<dialog class="p-0 bg-transparent backdrop:bg-[#0B0D0F]/50 w-[calc(100%-2rem)] max-w-[500px] m-auto rounded-2xl shadow-2xl" id="myReportDetailDialog" aria-labelledby="myReportDetailTitle">
+<div class="bg-white rounded-2xl overflow-hidden">
+<div class="px-4 py-3 bg-[#F7F8FA] border-b border-[#D5DBE1] flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-[#2BC48A]" id="myReportCategoryDot"></span>
+<span class="text-[11px] font-bold uppercase tracking-wider text-[#525A65]" id="myReportDetailCategory"></span>
+</div>
+<button class="w-8 h-8 rounded-full border border-[#D5DBE1] bg-white text-[#525A65]" id="closeMyReportDetailBtn" type="button" aria-label="Close report details">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<div class="p-4 flex flex-col gap-3 max-h-[80vh] overflow-y-auto">
+<div class="hidden w-full aspect-video rounded-xl overflow-hidden bg-[#E6E9EC]" id="myReportDetailImageWrap">
+<img class="w-full h-full object-cover" id="myReportDetailImage" alt="">
+</div>
+<h2 class="font-['Plus_Jakarta_Sans'] font-bold text-[18px]" id="myReportDetailTitle"></h2>
+<p class="text-[14px] leading-relaxed text-[#525A65]" id="myReportDetailDescription"></p>
+<p class="text-[12px] text-[#525A65]"><span class="font-semibold text-[#0B0D0F]">Coordinates: </span><span id="myReportDetailCoordinates"></span></p>
+<a class="hidden text-center px-3 py-2 rounded-lg border border-[#D5DBE1] text-[13px] font-semibold text-[#0B0D0F]" id="openMyReportMapBtn" href="#" target="_blank" rel="noopener">View location on map</a>
+<p class="text-[12px] text-[#525A65]" id="myReportDetailTime"></p>
+</div>
+<div class="p-3 bg-[#F7F8FA] border-t border-[#D5DBE1]">
+<button class="w-full py-2.5 rounded-lg bg-[#2BC48A] text-[#0B0D0F] font-semibold text-[13px]" id="shareMyReportBtn" type="button">
+<span class="material-symbols-outlined text-[18px] align-middle mr-1">share</span>Share report
+</button>
+</div>
+</div>
+</dialog>
+<aside class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2 px-3.5 py-2 rounded-full bg-[#0B0D0F] text-white text-[12px] font-medium shadow-lg" id="myReportsToast" role="status" aria-live="polite"></aside>
+<script src="cordova.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabaseClient.js"></script>
+<script src="js/myreports.js"></script>
+</body>
+</html>
