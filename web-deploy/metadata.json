@@ -1,0 +1,6 @@
+{
+  "name": "Citizen Report",
+  "description": "A responsive community safety website for browsing GPS-tagged local incidents, filing reports with photos, managing your submissions, and accessing emergency guidance.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

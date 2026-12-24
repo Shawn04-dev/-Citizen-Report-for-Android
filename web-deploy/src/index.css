@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "Public Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #E6E9EC;
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #F7F8FA;
+  --color-ink: #0B0D0F;
+  --color-slate: #525A65;
+  --color-border-hairline: #D5DBE1;
+  --color-border-strong: #CFD5DC;
+  --color-emerald-brand: #2BC48A;
+  --color-emerald-pressed: #178A5E;
+  --color-emerald-ink: #006C49;
+}
+
+@layer base {
+  html {
+    background-color: #E6E9EC;
+    color: #0B0D0F;
+    font-family: "Public Sans", system-ui, -apple-system, sans-serif;
+    overscroll-behavior-y: none;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background-color: #E6E9EC;
+    color: #0B0D0F;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    text-wrap: balance;
+  }
+
+  button, a, input, select, textarea {
+    outline-color: #006C49;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.stroke-draw {
+  stroke-dasharray: 400;
+  stroke-dashoffset: 400;
+  transition: stroke-dashoffset 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.is-active .stroke-draw {
+  stroke-dashoffset: 0;
+}
+
+.stroke-draw-delay-1 {
+  transition-delay: 0.12s;
+}
+
+.stroke-draw-delay-2 {
+  transition-delay: 0.24s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .stroke-draw {
+    stroke-dashoffset: 0;
+  }
+}
